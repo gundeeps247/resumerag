@@ -4,9 +4,10 @@
  * Interview questions are often abstract ("What leadership experience do I have?") while
  * documents are concrete ("Led a team of 4 to build…"). Keyword search can only match
  * words that appear in both, so for common interview themes we append the concrete
- * vocabulary people use when describing them. The expansion only feeds BM25 — the
- * embedding model and the reranker still see the original question, and the expansion
- * is shown in the pipeline trace.
+ * vocabulary people use when describing them. The expansion feeds BM25 and the reranker,
+ * because expanding for BM25 alone did not improve the final result: the reranker dropped
+ * the extra passages it found. The embedding model still sees the original question, and
+ * the expansion is shown in the pipeline trace.
  */
 
 const THEMES: { pattern: RegExp; terms: string }[] = [

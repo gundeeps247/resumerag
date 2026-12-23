@@ -65,7 +65,7 @@ export async function retrieve(query: string, options: RetrievalOptions, deps: R
     hits.forEach((h, rank) => Object.assign(candidateFor(h.index), { denseScore: h.score, denseRank: rank + 1 }));
   }
 
-  // Interview-aware expansion only affects keyword search (see query-expansion.ts).
+  // Interview-aware expansion feeds keyword search and the reranker (see query-expansion.ts).
   const expansion = options.queryExpansion === false ? null : expandQuery(query);
   const keywordQuery = expansion ? `${query} ${expansion}` : query;
 
